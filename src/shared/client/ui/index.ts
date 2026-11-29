@@ -1,7 +1,7 @@
 export { SettingsRow } from "./SettingsRow"
 export { Container } from "./сontainer"
 export { SettingsGroup } from "./SettingsGroup"
-export { Loader } from "./Loader"
+export { Loader } from './Loader'
 export { ImageUploadField } from './ImageUploadField'
 export { ConfirmDialog } from './ConfirmDialog'
 export * from "./shadcn/button"
