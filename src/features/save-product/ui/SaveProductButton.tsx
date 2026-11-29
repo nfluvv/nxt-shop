@@ -6,6 +6,7 @@ import { Bookmark } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { cn } from "@/shared/client/lib/utils"
 import { setProductSaved } from "../api/set-product-saved"
+import { haptic } from "@/shared/client/lib/haptic"
 
 interface Props {
   productId: string
@@ -21,18 +22,18 @@ export function SaveProductButton({ productId, isSaved, className }: Props) {
   const mutation = useMutation({
     mutationFn: (next: boolean) => setProductSaved({ productId, saved: next }),
     onMutate: (next) => {
-      setSaved(next) // оптимистично
-      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light")
+      setSaved(next)
+      haptic.impact()
     },
     onSuccess: (res, next) => {
       if (!res.ok) {
         setSaved(!next)
-        window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error")
+        haptic.notify("error")
       }
     },
     onError: (_err, next) => {
       setSaved(!next)
-      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error")
+      haptic.notify("error")
     },
     onSettled: () =>
       queryClient.invalidateQueries({ queryKey: ["saved-products"] }),

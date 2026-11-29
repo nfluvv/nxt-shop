@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { useThemeStore } from "@/features/toggle-theme/store/theme-store"
+import { useThemeStore } from "@/features/toggle-theme"
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {

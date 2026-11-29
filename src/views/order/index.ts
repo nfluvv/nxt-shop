@@ -1,0 +1,1 @@
+export { AdminOrderView } from './ui/OrderView'

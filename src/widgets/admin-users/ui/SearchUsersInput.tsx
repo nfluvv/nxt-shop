@@ -17,11 +17,12 @@ export const SearchUsersInput = ({
   const t = useTranslations("adminUsers")
   const [localValue, setLocalValue] = useState(value)
 
-  useEffect(() => {
-    const timeout = setTimeout(() => onChange(localValue), 350)
-    return () => clearTimeout(timeout)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [localValue])
+useEffect(() => {
+  if (localValue === value) return
+  const timeout = setTimeout(() => onChange(localValue), 350)
+  return () => clearTimeout(timeout)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [localValue])
 
   return (
     <Input

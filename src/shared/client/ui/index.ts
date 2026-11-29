@@ -1,9 +1,9 @@
-export { AuthErrorToast } from "./error-toasts"
-export { SettingsRow } from "./settings-row"
+export { SettingsRow } from "./SettingsRow"
 export { Container } from "./сontainer"
-export { SettingsGroup } from "./settings-group"
-export { Loader } from "./loader"
-export * from "./icons"
+export { SettingsGroup } from "./SettingsGroup"
+export { Loader } from "./Loader"
+export { ImageUploadField } from './ImageUploadField'
+export { ConfirmDialog } from './ConfirmDialog'
 export * from "./shadcn/button"
 export * from "./shadcn/input"
 export * from "./shadcn/label"

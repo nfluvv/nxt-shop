@@ -8,7 +8,7 @@ export default async function AdminLayout({
   children: React.ReactNode
 }) {
   const session = await auth()
-  if (session?.user.role !== "ADMIN") redirect("/forbidden?reason=forbidden")
+  if (session?.user.role !== "ADMIN") redirect("/")
 
   return <>{children}</>
 }

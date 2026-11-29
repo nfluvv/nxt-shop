@@ -9,7 +9,7 @@ interface Category {
 }
 
 export function CategoryRail({ categories }: { categories: Category[] }) {
-  if (categories.length === 0) return null
+  if (categories?.length === 0) return null
 
   return (
     <div className="-mx-4 flex scrollbar-none gap-4 overflow-x-auto px-4 [&::-webkit-scrollbar]:hidden">

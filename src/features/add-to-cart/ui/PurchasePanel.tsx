@@ -9,6 +9,7 @@ import { useTranslations } from "next-intl"
 import { formatPrice } from "@/shared/client/lib/format-price"
 import { addToCart } from "../api/add-to-cart"
 import toast from "react-hot-toast"
+import { haptic } from "@/shared/client/lib/haptic"
 
 interface VariantDTO {
   id: string
@@ -33,9 +34,6 @@ interface FormValues {
 
 const LOW_STOCK = 5
 
-const haptic = (type: "success" | "error") =>
-  window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(type)
-
 export function PurchasePanel({ price, oldPrice, currency, variants }: Props) {
   const t = useTranslations("product")
   const queryClient = useQueryClient()
@@ -55,14 +53,14 @@ export function PurchasePanel({ price, oldPrice, currency, variants }: Props) {
     onSuccess: (res) => {
       if (res.ok) {
         toast.success(t("added"))
-        haptic("success")
+        haptic.notify("success")
         queryClient.invalidateQueries({ queryKey: ["cart"] })
       } else {
         toast.error(t(`errors.${res.error}`))
-        haptic("error")
+        haptic.notify("error")
       }
     },
-    onError: () => haptic("error"),
+    onError: () => haptic.notify("error"),
   })
 
   const colors = useMemo(

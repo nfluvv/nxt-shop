@@ -5,6 +5,7 @@ import { getAllUsers, getCurrentUser } from "@/entities/user/server"
 import { getQueryClient } from "@/shared/server/lib/get-query-client"
 import { AdminUsers } from "@/widgets/admin-users"
 import { adminUsersQueryKey } from "@/widgets/admin-users/api/use-admin-users-query"
+import { Container } from '@/shared/client/ui'
 
 type AdminPageProps = {
   searchParams: Promise<{
@@ -32,7 +33,7 @@ export async function AdminPage({ searchParams }: AdminPageProps) {
   })
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 py-10">
+    <Container className="space-y-2 py-3">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
 
       <HydrationBoundary state={dehydrate(queryClient)}>
@@ -42,6 +43,6 @@ export async function AdminPage({ searchParams }: AdminPageProps) {
           currentUserId={currentUser?.id}
         />
       </HydrationBoundary>
-    </div>
+    </Container>
   )
 }

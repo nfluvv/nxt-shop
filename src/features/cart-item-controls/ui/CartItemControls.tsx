@@ -5,15 +5,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Button } from "@/shared/client/ui"
 import { cn } from "@/shared/client/lib/utils"
 import { removeFromCart, updateCartQuantity } from "../api/actions"
+import { haptic } from "@/shared/client/lib/haptic"
 
 interface Props {
   cartItemId: string
   quantity: number
   stock: number
 }
-
-const haptic = () =>
-  window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light")
 
 export function CartItemControls({ cartItemId, quantity, stock }: Props) {
   const queryClient = useQueryClient()
@@ -33,7 +31,7 @@ export function CartItemControls({ cartItemId, quantity, stock }: Props) {
   const isPending = update.isPending || remove.isPending
 
   const change = (next: number) => {
-    haptic()
+    haptic.impact()
     update.mutate(next)
   }
 
@@ -75,7 +73,7 @@ export function CartItemControls({ cartItemId, quantity, stock }: Props) {
         size="icon"
         disabled={isPending}
         onClick={() => {
-          haptic()
+          haptic.impact()
           remove.mutate()
         }}
         className="h-8 w-8 rounded-xl text-muted-foreground hover:text-destructive"

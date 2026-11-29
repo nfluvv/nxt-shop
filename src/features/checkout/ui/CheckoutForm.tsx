@@ -12,6 +12,7 @@ import { cn } from "@/shared/client/lib/utils"
 import { formatPrice } from "@/shared/client/lib/format-price"
 import { checkoutSchema, type CheckoutError } from "../model/schema"
 import { createOrder } from "../api/create-order"
+import { haptic } from "@/shared/client/lib/haptic"
 
 interface DeliveryOption {
   id: string
@@ -32,9 +33,6 @@ type FormOutput = z.output<typeof checkoutSchema>
 type Field = "name" | "phone" | "address" | "comment"
 
 const TOAST_ID = "checkout"
-
-const haptic = (type: "success" | "error") =>
-  window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(type)
 
 export function CheckoutForm({
   deliveries,
@@ -76,7 +74,7 @@ export function CheckoutForm({
 
   const showError = (message: string) => {
     toast.error(message, { id: TOAST_ID })
-    haptic("error")
+    haptic.notify("error")
   }
 
   const orderMutation = useMutation({
@@ -84,7 +82,7 @@ export function CheckoutForm({
     onSuccess: (res) => {
       if (res.ok) {
         toast.dismiss(TOAST_ID)
-        haptic("success")
+        haptic.notify("success")
         queryClient.invalidateQueries({ queryKey: ["cart"] })
         router.replace(`/checkout/success/${res.number}`)
         return
