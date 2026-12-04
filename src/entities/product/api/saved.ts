@@ -13,3 +13,6 @@ export const getSavedProducts = async (userId: string) => {
 
   return rows.map(({ product }) => toCard(product))
 }
+
+export const countSavedProducts = (userId: string) =>
+  prisma.savedProduct.count({ where: { userId, product: { isActive: true } } })

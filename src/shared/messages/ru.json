@@ -73,7 +73,11 @@
     "statusPremium": "Premium · до {date}",
     "premiumActivated": "Premium активирован",
     "paymentFailed": "Не удалось оплатить",
-    "openInTelegram": "Откройте приложение в Telegram"
+    "openInTelegram": "Откройте приложение в Telegram",
+    "shopping": "Покупки",
+    "saved": "Избранное",
+    "myOrders": "Мои заказы",
+    "activeOrder": "Активный заказ"
   },
 
   "cart": {
