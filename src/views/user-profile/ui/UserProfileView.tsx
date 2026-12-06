@@ -1,6 +1,15 @@
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
-import { ChevronRight, ClipboardList, GalleryHorizontal, Heart, LayoutGrid, Package, User } from "lucide-react"
+import {
+  ChevronRight,
+  ClipboardList,
+  GalleryHorizontal,
+  Heart,
+  LayoutGrid,
+  Package,
+  Truck,
+  User,
+} from "lucide-react"
 
 import { Container, SettingsGroup, SettingsRow } from "@/shared/client/ui"
 import { formatPrice } from "@/shared/client/lib/format-price"
@@ -37,7 +46,9 @@ export async function UserProfileView() {
               className="flex items-center gap-3 rounded-2xl border border-border/50 p-3.5 active:bg-muted/50"
             >
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-muted-foreground">{t("activeOrder")}</p>
+                <p className="text-xs text-muted-foreground">
+                  {t("activeOrder")}
+                </p>
                 <p className="mt-0.5 font-semibold">
                   #{orders.latest.number} ·{" "}
                   {formatPrice(orders.latest.total, orders.latest.currency)}
@@ -75,6 +86,12 @@ export async function UserProfileView() {
                 icon={<User className="size-5" />}
                 label={t("adminSub")}
                 href="/admin"
+              />
+
+              <SettingsRow
+                icon={<Truck className="size-5" />}
+                label={t("delivery")}
+                href="/admin/delivery"
               />
 
               <SettingsRow

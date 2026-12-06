@@ -33,7 +33,10 @@ interface Props {
 const MAX_IMAGES = 10
 
 const splitList = (s: string, sep: RegExp) =>
-  s.split(sep).map((x) => x.trim()).filter(Boolean)
+  s
+    .split(sep)
+    .map((x) => x.trim())
+    .filter(Boolean)
 const comboKey = (size: string, color: string) =>
   `${size.toLowerCase()}|${color.toLowerCase()}`
 const bad = (error: unknown) => (error ? "border-destructive" : "")
@@ -46,7 +49,6 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
 
   const fileInput = useRef<HTMLInputElement>(null)
   const [uploading, setUploading] = useState(0)
-
 
   const handleFiles = async (files: FileList | null) => {
     if (!files?.length) return
@@ -145,7 +147,10 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
     <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
       <Section title={t("basics")}>
         <Field label={t("titleLabel")}>
-          <Input {...register("title")} className={cn("h-11 rounded-xl", bad(errors.title))} />
+          <Input
+            {...register("title")}
+            className={cn("h-11 rounded-xl", bad(errors.title))}
+          />
         </Field>
 
         <Field label={t("description")}>
@@ -270,7 +275,9 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
 
       <Section title={t("variants")}>
         <div className="flex flex-col gap-2 rounded-2xl bg-muted/40 p-3">
-          <p className="text-xs font-medium text-muted-foreground">{t("generateTitle")}</p>
+          <p className="text-xs font-medium text-muted-foreground">
+            {t("generateTitle")}
+          </p>
           <Input
             value={sizesText}
             onChange={(e) => setSizesText(e.target.value)}
@@ -283,7 +290,12 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
             placeholder={t("colorsHint")}
             className="h-10 rounded-xl bg-background"
           />
-          <Button type="button" variant="secondary" onClick={generate} className="h-10 rounded-xl">
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={generate}
+            className="h-10 rounded-xl"
+          >
             {t("generate")}
           </Button>
         </div>
@@ -293,13 +305,22 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
           const hexOk = /^#[0-9a-fA-F]{6}$/.test(hex)
           const ve = errors.variants?.[i]
           return (
-            <div key={field.id} className="flex flex-col gap-2.5 rounded-2xl border border-border/50 p-3">
+            <div
+              key={field.id}
+              className="flex flex-col gap-2.5 rounded-2xl border border-border/50 p-3"
+            >
               <div className="grid grid-cols-2 gap-2">
                 <Field label={t("size")}>
-                  <Input {...register(`variants.${i}.size`)} className={cn("h-10 rounded-xl", bad(ve?.size))} />
+                  <Input
+                    {...register(`variants.${i}.size`)}
+                    className={cn("h-10 rounded-xl", bad(ve?.size))}
+                  />
                 </Field>
                 <Field label={t("color")}>
-                  <Input {...register(`variants.${i}.color`)} className={cn("h-10 rounded-xl", bad(ve?.color))} />
+                  <Input
+                    {...register(`variants.${i}.color`)}
+                    className={cn("h-10 rounded-xl", bad(ve?.color))}
+                  />
                 </Field>
                 <Field label={t("hex")}>
                   <div className="relative">
@@ -332,7 +353,10 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
                   />
                 </Field>
                 <label className="flex h-10 items-center gap-2 text-sm">
-                  <input type="checkbox" {...register(`variants.${i}.isActive`)} />
+                  <input
+                    type="checkbox"
+                    {...register(`variants.${i}.isActive`)}
+                  />
                   {t("variantActive")}
                 </label>
                 <Button
@@ -366,12 +390,18 @@ export function ProductForm({ productId, defaultValues, categories }: Props) {
         <input type="checkbox" {...register("isActive")} className="mt-0.5" />
         <span>
           <span className="font-medium">{t("active")}</span>
-          <span className="block text-xs text-muted-foreground">{t("activeHint")}</span>
+          <span className="block text-xs text-muted-foreground">
+            {t("activeHint")}
+          </span>
         </span>
       </label>
 
       <div className="-mx-4 border-t border-border/50 bg-background/95 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
-        <Button type="submit" disabled={isPending || uploading > 0} className="h-12 w-full rounded-xl text-base">
+        <Button
+          type="submit"
+          disabled={isPending || uploading > 0}
+          className="h-12 w-full rounded-xl text-base"
+        >
           {isPending ? t("saving") : t("save")}
         </Button>
       </div>
@@ -399,7 +429,13 @@ function Section({
   )
 }
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) {
   return (
     <label className="flex min-w-0 flex-col gap-1">
       <span className="text-xs text-muted-foreground">{label}</span>

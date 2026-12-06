@@ -5,7 +5,7 @@ import { prisma } from "@/shared/server/db/prisma"
 import { getCurrentUser } from "@/entities/user/server"
 import { CartActionResult } from "../model/types"
 import { updateSchema } from "../model/schema"
-  
+
 export async function updateCartQuantity(
   input: unknown
 ): Promise<CartActionResult> {

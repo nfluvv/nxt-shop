@@ -9,4 +9,3 @@ export {
   getDiscountedProducts,
   getPopularProducts,
 } from "./api/home"
-

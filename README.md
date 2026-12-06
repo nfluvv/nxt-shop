@@ -171,14 +171,14 @@ cp .env.example .env
 
 Fill in the values in `.env`:
 
-| Variable | Description |
-| --- | --- |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `AUTH_SECRET` | Long random secret for Auth.js |
-| `NEXTAUTH_URL` | Public URL of the app |
-| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` |
-| `TELEGRAM_WEBHOOK_SECRET` | Secret for incoming bot updates |
-| `ADMIN_CHAT_ID` | Chat that receives new orders: your Telegram ID or a group ID |
+| Variable                  | Description                                                   |
+| ------------------------- | ------------------------------------------------------------- |
+| `DATABASE_URL`            | PostgreSQL connection string                                  |
+| `AUTH_SECRET`             | Long random secret for Auth.js                                |
+| `NEXTAUTH_URL`            | Public URL of the app                                         |
+| `TELEGRAM_BOT_TOKEN`      | Bot token from `@BotFather`                                   |
+| `TELEGRAM_WEBHOOK_SECRET` | Secret for incoming bot updates                               |
+| `ADMIN_CHAT_ID`           | Chat that receives new orders: your Telegram ID or a group ID |
 
 > [!IMPORTANT]
 > The bot can only write to chats that started a conversation with it. Open your bot and press **Start** from the admin account, or add the bot to the managers' group.

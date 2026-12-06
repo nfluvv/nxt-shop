@@ -8,10 +8,10 @@ import { useTranslations } from "next-intl"
 import { Button, ConfirmDialog } from "@/shared/client/ui"
 import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
-import { deleteBanner } from '../api/delete-banner'
-import { moveBanner } from '../api/move-banner'
+import { deleteBanner } from "../api/delete-banner"
+import { moveBanner } from "../api/move-banner"
 import { setBannerActive } from "../api/set-banner-active"
-import type { BannerActionResult } from '../model/types'
+import type { BannerActionResult } from "../model/types"
 
 interface Props {
   id: string
@@ -47,7 +47,9 @@ export function BannerRowControls({ id, isActive, isFirst, isLast }: Props) {
         onClick={() => run(() => setBannerActive({ id, isActive: !isActive }))}
         className={cn(
           "mr-auto rounded-full border px-3 py-1 text-xs transition-colors active:opacity-70",
-          isActive ? "border-primary bg-primary/10 font-medium" : "border-border/50 text-muted-foreground"
+          isActive
+            ? "border-primary bg-primary/10 font-medium"
+            : "border-border/50 text-muted-foreground"
         )}
       >
         {isActive ? t("shown") : t("hidden")}

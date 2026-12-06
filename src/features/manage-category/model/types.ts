@@ -8,5 +8,4 @@ export type CategoryActionError =
   | "not_found"
 
 export type CategoryActionResult =
-  | { ok: true }
-  | { ok: false; error: CategoryActionError }
+  { ok: true } | { ok: false; error: CategoryActionError }

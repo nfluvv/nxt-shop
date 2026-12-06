@@ -4,7 +4,12 @@ import { useTranslations } from "next-intl"
 
 import { cn } from "@/shared/client/lib/utils"
 
-const STEPS = ["NEW", "CONFIRMED", "SHIPPED", "DONE"] as const satisfies readonly OrderStatus[]
+const STEPS = [
+  "NEW",
+  "CONFIRMED",
+  "SHIPPED",
+  "DONE",
+] as const satisfies readonly OrderStatus[]
 
 export function OrderProgress({ status }: { status: OrderStatus }) {
   const t = useTranslations("orderStatus")
@@ -19,7 +24,10 @@ export function OrderProgress({ status }: { status: OrderStatus }) {
         const checked = i < current || status === "DONE"
 
         return (
-          <li key={step} className="relative flex flex-1 flex-col items-center gap-1.5">
+          <li
+            key={step}
+            className="relative flex flex-1 flex-col items-center gap-1.5"
+          >
             {i > 0 && (
               <span
                 className={cn(
@@ -31,12 +39,19 @@ export function OrderProgress({ status }: { status: OrderStatus }) {
             <span
               className={cn(
                 "relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium",
-                reached ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                reached
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground"
               )}
             >
               {checked ? <Check className="h-3.5 w-3.5" /> : i + 1}
             </span>
-            <span className={cn("text-[11px]", reached ? "text-foreground" : "text-muted-foreground")}>
+            <span
+              className={cn(
+                "text-[11px]",
+                reached ? "text-foreground" : "text-muted-foreground"
+              )}
+            >
               {t(step)}
             </span>
           </li>

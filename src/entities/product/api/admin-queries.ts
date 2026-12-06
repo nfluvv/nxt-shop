@@ -7,7 +7,11 @@ const PAGE_SIZE = 20
 
 type Params = { q?: string; status?: "active" | "archived"; page?: number }
 
-export async function getAdminProducts({ q = "", status, page = 1 }: Params = {}) {
+export async function getAdminProducts({
+  q = "",
+  status,
+  page = 1,
+}: Params = {}) {
   const query = q.trim()
 
   const where: Prisma.ProductWhereInput = {
@@ -33,7 +37,11 @@ export async function getAdminProducts({ q = "", status, page = 1 }: Params = {}
         currency: true,
         isActive: true,
         category: { select: { name: true } },
-        images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
+        images: {
+          orderBy: { sortOrder: "asc" },
+          take: 1,
+          select: { url: true },
+        },
         variants: { select: { stock: true } },
       },
     }),

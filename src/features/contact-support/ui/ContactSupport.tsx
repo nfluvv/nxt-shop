@@ -10,7 +10,12 @@ interface Props {
   variant?: "row" | "button"
 }
 
-export function ContactSupport({ label, icon, message, variant = "button" }: Props) {
+export function ContactSupport({
+  label,
+  icon,
+  message,
+  variant = "button",
+}: Props) {
   const username = process.env.NEXT_PUBLIC_SUPPORT_USERNAME?.replace(/^@/, "")
   if (!username) return null
 

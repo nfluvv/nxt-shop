@@ -48,9 +48,9 @@ export async function getOrderStatusCounts() {
     by: ["status"],
     _count: { _all: true },
   })
-  return Object.fromEntries(rows.map((r) => [r.status, r._count._all])) as Partial<
-    Record<OrderStatus, number>
-  >
+  return Object.fromEntries(
+    rows.map((r) => [r.status, r._count._all])
+  ) as Partial<Record<OrderStatus, number>>
 }
 
 export const getAdminOrder = (number: number) =>

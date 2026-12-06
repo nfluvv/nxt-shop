@@ -1,1 +1,2 @@
-export type CartActionResult = { ok: true } | { ok: false; error: "unauthorized" | "not_found" }
+export type CartActionResult =
+  { ok: true } | { ok: false; error: "unauthorized" | "not_found" }

@@ -3,7 +3,12 @@ import { Container } from "@/shared/client/ui"
 import { parseCatalogParams } from "@/entities/product"
 import { getProductFacets, getProducts } from "@/entities/product/server"
 import { getCategories } from "@/entities/category/server"
-import { CatalogFilters } from "@/features/catalog-filters"
+import {
+  CatalogFilters,
+  CatalogSort,
+  CatalogSearch,
+  CatalogCategories,
+} from "@/features/catalog-filters"
 import { ProductList } from "@/widgets/product-list"
 
 type RawParams = Record<string, string | string[] | undefined>
@@ -24,8 +29,15 @@ export async function CatalogView({
 
   return (
     <main className="py-2">
-      <Container className="flex flex-col gap-4">
-        <CatalogFilters categories={categories} facets={facets} />
+      <Container className="flex flex-col gap-2">
+        <CatalogCategories categories={categories} />
+
+        <CatalogSearch />
+
+        <div className="mb-4 grid grid-cols-2 gap-2">
+          <CatalogSort label={t("sortTitle")} />
+          <CatalogFilters facets={facets} label={t("filtersTitle")} />
+        </div>
 
         {items.length === 0 ? (
           <p className="py-16 text-center text-muted-foreground">

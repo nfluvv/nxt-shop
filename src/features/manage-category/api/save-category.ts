@@ -2,16 +2,19 @@
 
 import { prisma } from "@/shared/server/db/prisma"
 import { fail, ok } from "@/shared/server/lib/action-result"
-import { saveSchema  } from "../model/schema"
+import { saveSchema } from "../model/schema"
 import { requireAdmin } from "@/entities/user/api/require-admin"
-import { CategoryActionResult } from "../model/types" 
+import { CategoryActionResult } from "../model/types"
 import { slugify } from "@/shared/client/lib/slugify"
 
 async function uniqueSlug(name: string) {
   const base = slugify(name, "category")
   for (let n = 1; n < 50; n++) {
     const slug = n === 1 ? base : `${base}-${n}`
-    const exists = await prisma.category.findUnique({ where: { slug }, select: { id: true } })
+    const exists = await prisma.category.findUnique({
+      where: { slug },
+      select: { id: true },
+    })
     if (!exists) return slug
   }
   return `${base}-${Date.now()}`
@@ -25,7 +28,9 @@ async function nextSortOrder(parentId: string | null) {
   return (last._max.sortOrder ?? -1) + 1
 }
 
-export async function saveCategory(input: unknown): Promise<CategoryActionResult> {
+export async function saveCategory(
+  input: unknown
+): Promise<CategoryActionResult> {
   if (!(await requireAdmin())) return fail("forbidden")
 
   const parsed = saveSchema.safeParse(input)

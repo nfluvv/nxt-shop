@@ -14,7 +14,12 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   const t = useTranslations("adminOrders")
 
   return (
-    <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-medium", STYLES[status])}>
+    <span
+      className={cn(
+        "rounded-full px-2.5 py-0.5 text-xs font-medium",
+        STYLES[status]
+      )}
+    >
       {t(`status.${status}`)}
     </span>
   )

@@ -1,10 +1,10 @@
 "use server"
 
-import { prisma } from "@/shared/server/db/prisma";
-import { requireAdmin } from "@/entities/user/server";
-import { ok, fail } from "@/shared/server/lib/action-result";
-import { BannerActionResult } from "../model/types";
-import { saveSchema } from "../model/schema";
+import { prisma } from "@/shared/server/db/prisma"
+import { requireAdmin } from "@/entities/user/server"
+import { ok, fail } from "@/shared/server/lib/action-result"
+import { BannerActionResult } from "../model/types"
+import { saveSchema } from "../model/schema"
 
 export async function saveBanner(input: unknown): Promise<BannerActionResult> {
   if (!(await requireAdmin())) return fail("forbidden")

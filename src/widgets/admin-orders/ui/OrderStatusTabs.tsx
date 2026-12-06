@@ -10,7 +10,11 @@ type OrderStatusTabsProps = {
   onChange: (status: OrderStatus | undefined) => void
 }
 
-export function OrderStatusTabs({ status, counts, onChange }: OrderStatusTabsProps) {
+export function OrderStatusTabs({
+  status,
+  counts,
+  onChange,
+}: OrderStatusTabsProps) {
   const t = useTranslations("adminOrders")
   const all = Object.values(counts).reduce((sum, n) => sum + (n ?? 0), 0)
 
@@ -21,14 +25,25 @@ export function OrderStatusTabs({ status, counts, onChange }: OrderStatusTabsPro
     )
 
   return (
-    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 scrollbar-none [&::-webkit-scrollbar]:hidden">
-      <button type="button" onClick={() => onChange(undefined)} className={tab(!status)}>
+    <div className="-mx-4 flex scrollbar-none gap-2 overflow-x-auto px-4 [&::-webkit-scrollbar]:hidden">
+      <button
+        type="button"
+        onClick={() => onChange(undefined)}
+        className={tab(!status)}
+      >
         {t("all")}
-        {all > 0 && <span className="rounded-full bg-muted px-1.5 text-xs">{all}</span>}
+        {all > 0 && (
+          <span className="rounded-full bg-muted px-1.5 text-xs">{all}</span>
+        )}
       </button>
 
       {ORDER_STATUSES.map((s) => (
-        <button key={s} type="button" onClick={() => onChange(s)} className={tab(status === s)}>
+        <button
+          key={s}
+          type="button"
+          onClick={() => onChange(s)}
+          className={tab(status === s)}
+        >
           {t(`status.${s}`)}
           {!!counts[s] && (
             <span

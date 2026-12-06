@@ -28,7 +28,11 @@ export function AdminOrders({ initialStatus, initialPage }: AdminOrdersProps) {
     if (nextStatus) params.set("status", nextStatus)
     if (nextPage > 1) params.set("page", String(nextPage))
     const qs = params.toString()
-    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname)
+    window.history.replaceState(
+      null,
+      "",
+      qs ? `?${qs}` : window.location.pathname
+    )
   }
 
   const handleStatus = (next: OrderStatus | undefined) => {

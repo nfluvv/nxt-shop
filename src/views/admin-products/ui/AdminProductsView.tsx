@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { requireAdmin } from "@/entities/user/server"
 import { AdminProducts } from "@/widgets/admin-products"
-import { Container } from '@/shared/client/ui'
+import { Container } from "@/shared/client/ui"
 
 type SearchParams = { q?: string; status?: string; page?: string }
 
@@ -19,7 +19,11 @@ export async function AdminProductsView({
 
   return (
     <Container className="py-3">
-      <AdminProducts initialQuery={sp.q ?? ""} initialStatus={status} initialPage={page} />
+      <AdminProducts
+        initialQuery={sp.q ?? ""}
+        initialStatus={status}
+        initialPage={page}
+      />
     </Container>
   )
 }

@@ -5,7 +5,7 @@ import { getAllUsers, getCurrentUser } from "@/entities/user/server"
 import { getQueryClient } from "@/shared/server/lib/get-query-client"
 import { AdminUsers } from "@/widgets/admin-users"
 import { adminUsersQueryKey } from "@/widgets/admin-users/api/use-admin-users-query"
-import { Container } from '@/shared/client/ui'
+import { Container } from "@/shared/client/ui"
 
 type AdminPageProps = {
   searchParams: Promise<{

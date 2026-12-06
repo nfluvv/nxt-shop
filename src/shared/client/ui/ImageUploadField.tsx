@@ -55,7 +55,12 @@ export function ImageUploadField({
 
   return (
     <div className={className}>
-      <div className={cn("relative overflow-hidden rounded-xl bg-muted", aspectClassName)}>
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-xl bg-muted",
+          aspectClassName
+        )}
+      >
         {value && (
           <Image
             src={imagekitThumb(value, 600)}
@@ -73,7 +78,9 @@ export function ImageUploadField({
             onClick={() => input.current?.click()}
             className={cn(
               "absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed text-xs active:bg-muted/70",
-              invalid ? "border-destructive text-destructive" : "border-border text-muted-foreground"
+              invalid
+                ? "border-destructive text-destructive"
+                : "border-border text-muted-foreground"
             )}
           >
             <ImagePlus className="h-5 w-5" />

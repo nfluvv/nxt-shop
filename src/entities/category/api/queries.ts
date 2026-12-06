@@ -2,7 +2,7 @@ import "server-only"
 
 import { prisma } from "@/shared/server/db/prisma"
 
-export async function getCategories () {
+export async function getCategories() {
   const rows = await prisma.category.findMany({
     where: { parentId: null },
     orderBy: { sortOrder: "asc" },

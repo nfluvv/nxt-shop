@@ -1,1 +1,1 @@
-export { AdminOrdersView } from './ui/AdminOrdersView'
+export { AdminOrdersView } from "./ui/AdminOrdersView"

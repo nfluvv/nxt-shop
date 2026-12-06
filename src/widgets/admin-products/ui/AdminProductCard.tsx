@@ -25,7 +25,13 @@ export function AdminProductCard({ product }: Props) {
           )}
         >
           {product.image && (
-            <Image src={product.image} alt="" fill sizes="48px" className="object-cover" />
+            <Image
+              src={product.image}
+              alt=""
+              fill
+              sizes="48px"
+              className="object-cover"
+            />
           )}
         </div>
 
@@ -42,7 +48,9 @@ export function AdminProductCard({ product }: Props) {
               {t("stockTotal", { count: product.stock })}
             </span>
             {!product.isActive && (
-              <span className="ml-auto rounded-full bg-muted px-2 py-0.5">{t("archivedBadge")}</span>
+              <span className="ml-auto rounded-full bg-muted px-2 py-0.5">
+                {t("archivedBadge")}
+              </span>
             )}
           </div>
         </div>

@@ -1,16 +1,29 @@
 import { z } from "zod"
-import { inputToMinor } from "../../../shared/client/lib/money"
+import { inputToMinor } from "@/shared/client/lib/money"
 
-const money = z.string().trim().regex(/^\d{1,7}([.,]\d{1,2})?$/)
-const signedMoney = z.string().trim().regex(/^-?\d{1,7}([.,]\d{1,2})?$/)
+const money = z
+  .string()
+  .trim()
+  .regex(/^\d{1,7}([.,]\d{1,2})?$/)
+const signedMoney = z
+  .string()
+  .trim()
+  .regex(/^-?\d{1,7}([.,]\d{1,2})?$/)
 
 export const variantSchema = z.object({
   variantId: z.string().optional(),
   size: z.string().trim().max(20),
   color: z.string().trim().max(30),
-  colorHex: z.string().trim().regex(/^#[0-9a-fA-F]{6}$/).or(z.literal("")),
+  colorHex: z
+    .string()
+    .trim()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .or(z.literal("")),
   priceDelta: signedMoney,
-  stock: z.string().trim().regex(/^\d{1,6}$/),
+  stock: z
+    .string()
+    .trim()
+    .regex(/^\d{1,6}$/),
   isActive: z.boolean(),
 })
 
@@ -33,7 +46,11 @@ export const productFormSchema = z
     v.variants.forEach((x, i) => {
       const key = `${x.size.toLowerCase()}|${x.color.toLowerCase()}`
       if (seen.has(key)) {
-        ctx.addIssue({ code: "custom", path: ["variants", i, "color"], message: "duplicate" })
+        ctx.addIssue({
+          code: "custom",
+          path: ["variants", i, "color"],
+          message: "duplicate",
+        })
       }
       seen.add(key)
     })

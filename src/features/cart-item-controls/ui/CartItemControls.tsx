@@ -5,8 +5,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Button } from "@/shared/client/ui"
 import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
-import { removeFromCart } from '../api/remove-item'
-import { updateCartQuantity } from '../api/update-cart-quantity'
+import { removeFromCart } from "../api/remove-item"
+import { updateCartQuantity } from "../api/update-cart-quantity"
 
 interface Props {
   cartItemId: string

@@ -25,12 +25,22 @@ export function AdminBanners({ banners }: { banners: AdminBanner[] }) {
       <p className="text-xs text-muted-foreground">{t("hint")}</p>
 
       {banners.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">{t("empty")}</p>
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          {t("empty")}
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {banners.map((b, i) => (
-            <li key={b.id} className="overflow-hidden rounded-2xl border border-border/50">
-              <div className={cn("relative aspect-2/1 bg-muted", !b.isActive && "opacity-40")}>
+            <li
+              key={b.id}
+              className="overflow-hidden rounded-2xl border border-border/50"
+            >
+              <div
+                className={cn(
+                  "relative aspect-2/1 bg-muted",
+                  !b.isActive && "opacity-40"
+                )}
+              >
                 <Image
                   src={imagekitThumb(b.imageUrl, 800)}
                   alt=""
@@ -43,8 +53,12 @@ export function AdminBanners({ banners }: { banners: AdminBanner[] }) {
 
               <div className="flex items-center gap-2 p-3">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{b.title || t("noTitle")}</p>
-                  <p className="truncate text-xs text-muted-foreground">{b.link || t("noLink")}</p>
+                  <p className="truncate text-sm font-medium">
+                    {b.title || t("noTitle")}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {b.link || t("noLink")}
+                  </p>
                 </div>
                 <BannerFormDialog
                   banner={b}

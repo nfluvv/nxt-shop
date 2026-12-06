@@ -7,10 +7,11 @@ import { getCurrentUser } from "@/entities/user/server"
 import { cancelOrder } from "@/entities/order/server"
 
 export type CancelMyOrderResult =
-  | { ok: true }
-  | { ok: false; error: "unauthorized" | "not_cancellable" }
+  { ok: true } | { ok: false; error: "unauthorized" | "not_cancellable" }
 
-export async function cancelMyOrder(input: unknown): Promise<CancelMyOrderResult> {
+export async function cancelMyOrder(
+  input: unknown
+): Promise<CancelMyOrderResult> {
   const user = await getCurrentUser()
   if (!user) return { ok: false, error: "unauthorized" }
 
@@ -27,7 +28,10 @@ export async function cancelMyOrder(input: unknown): Promise<CancelMyOrderResult
 
   const chatId = process.env.ADMIN_CHAT_ID
   if (chatId) {
-    await sendTelegramMessage(chatId, `❌ Клиент отменил заказ #${order.number}`).catch((e) =>
+    await sendTelegramMessage(
+      chatId,
+      `❌ Клиент отменил заказ #${order.number}`
+    ).catch((e) =>
       console.error(`[order #${order.number}] cancel notify failed`, e)
     )
   }

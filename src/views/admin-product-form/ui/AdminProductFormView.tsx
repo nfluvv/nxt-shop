@@ -6,9 +6,13 @@ import { requireAdmin } from "@/entities/user/server"
 import { getAdminProduct } from "@/entities/product/server"
 import { getCategoryOptions } from "@/entities/category/server"
 import { ProductForm, toFormValues } from "@/features/manage-product"
-import { Container } from '@/shared/client/ui'
+import { Container } from "@/shared/client/ui"
 
-export async function AdminProductFormView({ productId }: { productId?: string }) {
+export async function AdminProductFormView({
+  productId,
+}: {
+  productId?: string
+}) {
   if (!(await requireAdmin())) notFound()
 
   const t = await getTranslations("adminProducts")
@@ -29,7 +33,9 @@ export async function AdminProductFormView({ productId }: { productId?: string }
         {t("back")}
       </Link>
 
-      <h2 className="text-2xl font-black">{product ? t("editTitle") : t("createTitle")}</h2>
+      <h2 className="text-2xl font-black">
+        {product ? t("editTitle") : t("createTitle")}
+      </h2>
 
       <ProductForm
         productId={productId}

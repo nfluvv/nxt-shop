@@ -7,7 +7,9 @@ import { PREV_STATUS } from "@/entities/order"
 import { OrderActionResult } from "../model/types"
 import { statusSchema } from "../model/schema"
 
-export async function changeOrderStatus(input: unknown): Promise<OrderActionResult> {
+export async function changeOrderStatus(
+  input: unknown
+): Promise<OrderActionResult> {
   if (!(await requireAdmin())) return { ok: false, error: "forbidden" }
 
   const { orderId, to } = statusSchema.parse(input)
@@ -22,5 +24,7 @@ export async function changeOrderStatus(input: unknown): Promise<OrderActionResu
     data: { status: to },
   })
 
-  return res.count === 1 ? { ok: true } : { ok: false, error: "invalid_transition" }
+  return res.count === 1
+    ? { ok: true }
+    : { ok: false, error: "invalid_transition" }
 }

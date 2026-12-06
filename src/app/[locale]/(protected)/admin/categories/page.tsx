@@ -1,3 +1,3 @@
-import { AdminCategoriesView } from '@/views/admin-categories'
+import { AdminCategoriesView } from "@/views/admin-categories"
 
 export default AdminCategoriesView

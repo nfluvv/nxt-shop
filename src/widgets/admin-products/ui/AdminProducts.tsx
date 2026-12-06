@@ -26,10 +26,18 @@ function syncUrl(q: string, status: ProductStatusFilter, page: number) {
   if (status) params.set("status", status)
   if (page > 1) params.set("page", String(page))
   const qs = params.toString()
-  window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname)
+  window.history.replaceState(
+    null,
+    "",
+    qs ? `?${qs}` : window.location.pathname
+  )
 }
 
-export function AdminProducts({ initialQuery, initialStatus, initialPage }: Props) {
+export function AdminProducts({
+  initialQuery,
+  initialStatus,
+  initialPage,
+}: Props) {
   const t = useTranslations("adminProducts")
 
   const [query, setQuery] = useState(initialQuery)
@@ -49,7 +57,11 @@ export function AdminProducts({ initialQuery, initialStatus, initialPage }: Prop
     return () => clearTimeout(id)
   }, [search, query, status])
 
-  const { data, isPending, isError } = useAdminProductsQuery(query, status, page)
+  const { data, isPending, isError } = useAdminProductsQuery(
+    query,
+    status,
+    page
+  )
 
   const changeStatus = (next: ProductStatusFilter) => {
     setStatus(next)
@@ -95,24 +107,50 @@ export function AdminProducts({ initialQuery, initialStatus, initialPage }: Prop
       </div>
 
       <div className="flex gap-2">
-        <button type="button" onClick={() => changeStatus(undefined)} className={tab(!status)}>
+        <button
+          type="button"
+          onClick={() => changeStatus(undefined)}
+          className={tab(!status)}
+        >
           {t("all")}
-          {data && <span className="rounded-full bg-muted px-1.5 text-xs">{all}</span>}
+          {data && (
+            <span className="rounded-full bg-muted px-1.5 text-xs">{all}</span>
+          )}
         </button>
-        <button type="button" onClick={() => changeStatus("active")} className={tab(status === "active")}>
+        <button
+          type="button"
+          onClick={() => changeStatus("active")}
+          className={tab(status === "active")}
+        >
           {t("activeTab")}
-          {data && <span className="rounded-full bg-muted px-1.5 text-xs">{data.counts.active}</span>}
+          {data && (
+            <span className="rounded-full bg-muted px-1.5 text-xs">
+              {data.counts.active}
+            </span>
+          )}
         </button>
-        <button type="button" onClick={() => changeStatus("archived")} className={tab(status === "archived")}>
+        <button
+          type="button"
+          onClick={() => changeStatus("archived")}
+          className={tab(status === "archived")}
+        >
           {t("archivedTab")}
-          {data && <span className="rounded-full bg-muted px-1.5 text-xs">{data.counts.archived}</span>}
+          {data && (
+            <span className="rounded-full bg-muted px-1.5 text-xs">
+              {data.counts.archived}
+            </span>
+          )}
         </button>
       </div>
 
       {isPending ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">{t("loading")}</p>
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          {t("loading")}
+        </p>
       ) : data.products.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">{t("empty")}</p>
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          {t("empty")}
+        </p>
       ) : (
         <ul className="flex flex-col gap-2">
           {data.products.map((p) => (
@@ -127,7 +165,12 @@ export function AdminProducts({ initialQuery, initialStatus, initialPage }: Prop
             {t("pagination", { page: data.page, totalPages: data.totalPages })}
           </span>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => changePage(page - 1)}>
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={page <= 1}
+              onClick={() => changePage(page - 1)}
+            >
               {t("prev")}
             </Button>
             <Button

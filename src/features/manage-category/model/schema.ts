@@ -10,4 +10,7 @@ export const idSchema = z.string().min(1)
 
 export const saveSchema = categoryFormSchema.extend({ id: idSchema.optional() })
 
-export const moveSchema = z.object({ id: idSchema, direction: z.enum(["up", "down"]) })
+export const moveSchema = z.object({
+  id: idSchema,
+  direction: z.enum(["up", "down"]),
+})

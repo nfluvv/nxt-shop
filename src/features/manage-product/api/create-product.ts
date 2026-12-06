@@ -1,14 +1,16 @@
-"use server";
+"use server"
 
-import { productData, variantData } from "../lib/mappers";
-import { prisma } from "@/shared/server/db/prisma";
-import { isUniqueError } from "@/shared/server/db/errors";
-import { requireAdmin } from "@/entities/user/server";
-import { productFormSchema } from "../model/schema";
-import { ProductActionResult } from "../model/types";
-import { generateUniqueProductSlug } from "../lib/unique-slug";
+import { productData, variantData } from "../lib/mappers"
+import { prisma } from "@/shared/server/db/prisma"
+import { isUniqueError } from "@/shared/server/db/errors"
+import { requireAdmin } from "@/entities/user/server"
+import { productFormSchema } from "../model/schema"
+import { ProductActionResult } from "../model/types"
+import { generateUniqueProductSlug } from "../lib/unique-slug"
 
-export async function createProduct(input: unknown): Promise<ProductActionResult> {
+export async function createProduct(
+  input: unknown
+): Promise<ProductActionResult> {
   if (!(await requireAdmin())) return { ok: false, error: "forbidden" }
 
   const parsed = productFormSchema.safeParse(input)

@@ -5,7 +5,10 @@ import Image from "next/image"
 import { Button } from "@/shared/client/ui"
 import { imagekitThumb } from "@/shared/client/lib/imagekit-upload"
 import type { AdminCategory, AdminCategoryNode } from "@/entities/category"
-import { CategoryFormDialog, CategoryRowControls } from "@/features/manage-category"
+import {
+  CategoryFormDialog,
+  CategoryRowControls,
+} from "@/features/manage-category"
 
 type Parent = { id: string; name: string }
 
@@ -26,11 +29,16 @@ export function AdminCategories({ tree }: { tree: AdminCategoryNode[] }) {
       />
 
       {tree.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">{t("empty")}</p>
+        <p className="py-16 text-center text-sm text-muted-foreground">
+          {t("empty")}
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {tree.map((node, i) => (
-            <li key={node.id} className="overflow-hidden rounded-2xl border border-border/50">
+            <li
+              key={node.id}
+              className="overflow-hidden rounded-2xl border border-border/50"
+            >
               <CategoryRow
                 category={node}
                 parents={roots.filter((p) => p.id !== node.id)}
@@ -41,7 +49,10 @@ export function AdminCategories({ tree }: { tree: AdminCategoryNode[] }) {
               {node.children.length > 0 && (
                 <ul className="border-t border-border/50 bg-muted/20 pl-5">
                   {node.children.map((child, j) => (
-                    <li key={child.id} className="border-b border-border/50 last:border-b-0">
+                    <li
+                      key={child.id}
+                      className="border-b border-border/50 last:border-b-0"
+                    >
                       <CategoryRow
                         category={child}
                         parents={roots}
@@ -58,7 +69,11 @@ export function AdminCategories({ tree }: { tree: AdminCategoryNode[] }) {
                   parents={roots}
                   defaultParentId={node.id}
                   trigger={
-                    <Button variant="ghost" size="sm" className="h-8 rounded-lg text-muted-foreground">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="h-8 rounded-lg text-muted-foreground"
+                    >
                       <Plus className="mr-1 h-3.5 w-3.5" />
                       {t("addChild")}
                     </Button>
@@ -106,7 +121,8 @@ function CategoryRow({
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{category.name}</p>
         <p className="truncate text-xs text-muted-foreground">
-          {category.slug} · {t("productsCount", { count: category.productsCount })}
+          {category.slug} ·{" "}
+          {t("productsCount", { count: category.productsCount })}
         </p>
       </div>
 

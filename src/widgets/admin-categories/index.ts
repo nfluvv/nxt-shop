@@ -1,1 +1,1 @@
-export { AdminCategories } from './ui/AdminCaregories'
+export { AdminCategories } from "./ui/AdminCaregories"

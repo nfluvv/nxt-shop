@@ -15,7 +15,7 @@ import {
 } from "@/shared/client/ui"
 import { haptic } from "@/shared/client/lib/haptic"
 import { CANCELLABLE, NEXT_STATUS } from "@/entities/order"
-import type { OrderActionResult } from '../model/types'
+import type { OrderActionResult } from "../model/types"
 import { changeOrderStatus } from "../api/change-order-status"
 import { markOrderPaid } from "../api/mark-order-paid"
 
@@ -89,7 +89,9 @@ export function OrderActions({ orderId, status, isPaid }: Props) {
             <DialogHeader>
               <DialogTitle>{t("actions.cancelConfirm")}</DialogTitle>
             </DialogHeader>
-            <p className="text-sm text-muted-foreground">{t("actions.cancelHint")}</p>
+            <p className="text-sm text-muted-foreground">
+              {t("actions.cancelHint")}
+            </p>
             <div className="flex gap-2">
               <Button
                 variant="outline"

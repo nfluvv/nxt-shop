@@ -6,8 +6,9 @@ import { moveSchema } from "../model/schema"
 import { requireAdmin } from "@/entities/user/api/require-admin"
 import { CategoryActionResult } from "../model/types"
 
-
-export async function moveCategory(input: unknown): Promise<CategoryActionResult> {
+export async function moveCategory(
+  input: unknown
+): Promise<CategoryActionResult> {
   if (!(await requireAdmin())) return fail("forbidden")
 
   const { id, direction } = moveSchema.parse(input)

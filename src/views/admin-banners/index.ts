@@ -1,1 +1,1 @@
-export { AdminBannersView } from './ui/BannersView'
+export { AdminBannersView } from "./ui/BannersView"

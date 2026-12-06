@@ -1,6 +1,12 @@
 import type { OrderStatus } from "@prisma/client"
 
-export const ORDER_STATUSES = ["NEW", "CONFIRMED", "SHIPPED", "DONE", "CANCELLED"] as const satisfies readonly OrderStatus[]
+export const ORDER_STATUSES = [
+  "NEW",
+  "CONFIRMED",
+  "SHIPPED",
+  "DONE",
+  "CANCELLED",
+] as const satisfies readonly OrderStatus[]
 
 export const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = {
   NEW: "CONFIRMED",

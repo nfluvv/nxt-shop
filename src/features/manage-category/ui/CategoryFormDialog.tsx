@@ -29,7 +29,12 @@ interface Props {
   trigger: React.ReactNode
 }
 
-export function CategoryFormDialog({ category, parents, defaultParentId, trigger }: Props) {
+export function CategoryFormDialog({
+  category,
+  parents,
+  defaultParentId,
+  trigger,
+}: Props) {
   const t = useTranslations("adminCategories")
   const [open, setOpen] = useState(false)
 
@@ -38,7 +43,9 @@ export function CategoryFormDialog({ category, parents, defaultParentId, trigger
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl p-4">
         <DialogHeader>
-          <DialogTitle>{category ? t("editTitle") : t("createTitle")}</DialogTitle>
+          <DialogTitle>
+            {category ? t("editTitle") : t("createTitle")}
+          </DialogTitle>
         </DialogHeader>
         <CategoryForm
           category={category}
@@ -62,8 +69,12 @@ function CategoryForm({
   const [isPending, startTransition] = useTransition()
 
   const [name, setName] = useState(category?.name ?? "")
-  const [parentId, setParentId] = useState(category?.parentId ?? defaultParentId ?? "")
-  const [imageUrl, setImageUrl] = useState<string | null>(category?.imageUrl ?? null)
+  const [parentId, setParentId] = useState(
+    category?.parentId ?? defaultParentId ?? ""
+  )
+  const [imageUrl, setImageUrl] = useState<string | null>(
+    category?.imageUrl ?? null
+  )
   const [uploading, setUploading] = useState(false)
   const [invalid, setInvalid] = useState(false)
 
@@ -105,8 +116,14 @@ function CategoryForm({
         folder="categories"
         className="w-28"
         aspectClassName="aspect-square"
-        labels={{ add: t("imageAdd"), change: t("imageChange"), remove: t("imageRemove") }}
-        onError={(code, fileName) => toast.error(t(`uploadErrors.${code}`, { name: fileName }))}
+        labels={{
+          add: t("imageAdd"),
+          change: t("imageChange"),
+          remove: t("imageRemove"),
+        }}
+        onError={(code, fileName) =>
+          toast.error(t(`uploadErrors.${code}`, { name: fileName }))
+        }
         onUploadingChange={setUploading}
       />
 
@@ -115,7 +132,10 @@ function CategoryForm({
         <Input
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className={cn("h-11 rounded-xl", invalid && name.trim().length < 2 && "border-destructive")}
+          className={cn(
+            "h-11 rounded-xl",
+            invalid && name.trim().length < 2 && "border-destructive"
+          )}
         />
       </label>
 
@@ -135,11 +155,17 @@ function CategoryForm({
           ))}
         </select>
         {lockedParent && (
-          <span className="text-xs text-muted-foreground">{t("parentLocked")}</span>
+          <span className="text-xs text-muted-foreground">
+            {t("parentLocked")}
+          </span>
         )}
       </label>
 
-      <Button onClick={submit} disabled={isPending || uploading} className="h-12 rounded-xl text-base">
+      <Button
+        onClick={submit}
+        disabled={isPending || uploading}
+        className="h-12 rounded-xl text-base"
+      >
         {isPending ? t("saving") : t("save")}
       </Button>
     </div>

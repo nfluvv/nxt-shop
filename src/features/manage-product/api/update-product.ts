@@ -1,18 +1,23 @@
-"use server";
+"use server"
 
-import { z } from "zod";
-import { productData, variantData } from "../lib/mappers";
-import { ActionAbort } from "@/shared/server/lib/action-result";
-import { prisma } from "@/shared/server/db/prisma";
-import { isUniqueError } from "@/shared/server/db/errors";
-import { requireAdmin } from "@/entities/user/server";
-import { productFormSchema } from "../model/schema";
-import { ProductActionResult } from "../model/types";
+import { z } from "zod"
+import { productData, variantData } from "../lib/mappers"
+import { ActionAbort } from "@/shared/server/lib/action-result"
+import { prisma } from "@/shared/server/db/prisma"
+import { isUniqueError } from "@/shared/server/db/errors"
+import { requireAdmin } from "@/entities/user/server"
+import { productFormSchema } from "../model/schema"
+import { ProductActionResult } from "../model/types"
 
-export async function updateProduct(input: unknown): Promise<ProductActionResult> {
+export async function updateProduct(
+  input: unknown
+): Promise<ProductActionResult> {
   if (!(await requireAdmin())) return { ok: false, error: "forbidden" }
 
-  const id = z.string().min(1).safeParse((input as { id?: unknown } | null)?.id)
+  const id = z
+    .string()
+    .min(1)
+    .safeParse((input as { id?: unknown } | null)?.id)
   const parsed = productFormSchema.safeParse(input)
   if (!id.success || !parsed.success) return { ok: false, error: "validation" }
   const productId = id.data
@@ -40,9 +45,10 @@ export async function updateProduct(input: unknown): Promise<ProductActionResult
         keep.add(x.variantId)
       }
 
-
       for (const removedId of [...existingIds].filter((i) => !keep.has(i))) {
-        const used = await tx.orderItem.count({ where: { variantId: removedId } })
+        const used = await tx.orderItem.count({
+          where: { variantId: removedId },
+        })
         if (used > 0) {
           await tx.productVariant.update({
             where: { id: removedId },
@@ -53,7 +59,10 @@ export async function updateProduct(input: unknown): Promise<ProductActionResult
         }
       }
 
-      await tx.product.update({ where: { id: productId }, data: productData(v) })
+      await tx.product.update({
+        where: { id: productId },
+        data: productData(v),
+      })
 
       await tx.productImage.deleteMany({ where: { productId } })
       await tx.productImage.createMany({
@@ -67,7 +76,9 @@ export async function updateProduct(input: unknown): Promise<ProductActionResult
             data: variantData(x),
           })
         } else {
-          await tx.productVariant.create({ data: { productId, ...variantData(x) } })
+          await tx.productVariant.create({
+            data: { productId, ...variantData(x) },
+          })
         }
       }
     })

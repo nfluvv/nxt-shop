@@ -25,7 +25,10 @@ export const adminOrdersQueryKey = (
   page: number
 ) => [ADMIN_ORDERS_KEY, status ?? "all", page] as const
 
-export function useAdminOrdersQuery(status: OrderStatus | undefined, page: number) {
+export function useAdminOrdersQuery(
+  status: OrderStatus | undefined,
+  page: number
+) {
   return useQuery({
     queryKey: adminOrdersQueryKey(status, page),
 

@@ -1,7 +1,12 @@
 "use client"
 
 import { Button } from "./shadcn/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./shadcn/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "./shadcn/dialog"
 
 interface Props {
   open: boolean
@@ -30,12 +35,23 @@ export function ConfirmDialog({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        {description && (
+          <p className="text-sm text-muted-foreground">{description}</p>
+        )}
         <div className="flex gap-2">
-          <Button variant="outline" onClick={() => onOpenChange(false)} className="h-11 flex-1 rounded-xl">
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            className="h-11 flex-1 rounded-xl"
+          >
             {cancelLabel}
           </Button>
-          <Button variant="destructive" disabled={pending} onClick={onConfirm} className="h-11 flex-1 rounded-xl">
+          <Button
+            variant="destructive"
+            disabled={pending}
+            onClick={onConfirm}
+            className="h-11 flex-1 rounded-xl"
+          >
             {confirmLabel}
           </Button>
         </div>

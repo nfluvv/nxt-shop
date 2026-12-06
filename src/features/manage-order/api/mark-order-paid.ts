@@ -5,7 +5,9 @@ import { requireAdmin } from "@/entities/user/server"
 import { OrderActionResult } from "../model/types"
 import { paidSchema } from "../model/schema"
 
-export async function markOrderPaid(input: unknown): Promise<OrderActionResult> {
+export async function markOrderPaid(
+  input: unknown
+): Promise<OrderActionResult> {
   if (!(await requireAdmin())) return { ok: false, error: "forbidden" }
 
   const { orderId } = paidSchema.parse(input)
@@ -15,5 +17,7 @@ export async function markOrderPaid(input: unknown): Promise<OrderActionResult> 
     data: { paidAt: new Date() },
   })
 
-  return res.count === 1 ? { ok: true } : { ok: false, error: "invalid_transition" }
+  return res.count === 1
+    ? { ok: true }
+    : { ok: false, error: "invalid_transition" }
 }

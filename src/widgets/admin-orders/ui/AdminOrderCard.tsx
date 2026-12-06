@@ -33,7 +33,9 @@ export function AdminOrderCard({ order }: AdminOrderCardProps) {
           <OrderStatusBadge status={order.status} />
           {order.paidAt && <span className="text-green-600">{t("paid")}</span>}
           <span>{t("itemsCount", { count: order._count.items })}</span>
-          <span className="ml-auto">{formatDateTime(new Date(order.createdAt))}</span>
+          <span className="ml-auto">
+            {formatDateTime(new Date(order.createdAt))}
+          </span>
         </div>
       </Link>
     </li>

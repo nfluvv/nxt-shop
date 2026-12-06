@@ -1,9 +1,9 @@
 export { SettingsRow } from "./SettingsRow"
 export { Container } from "./Container"
 export { SettingsGroup } from "./SettingsGroup"
-export { ImageUploadField } from './ImageUploadField'
-export { ConfirmDialog } from './ConfirmDialog'
-export { Loader } from './AnimedLoader'
+export { ImageUploadField } from "./ImageUploadField"
+export { ConfirmDialog } from "./ConfirmDialog"
+export { Loader } from "./AnimedLoader"
 export * from "./shadcn/button"
 export * from "./shadcn/input"
 export * from "./shadcn/label"

@@ -65,4 +65,6 @@ export const getUserOrders = (userId: string) =>
     },
   })
 
-export type UserOrderListItem = Awaited<ReturnType<typeof getUserOrders>>[number]
+export type UserOrderListItem = Awaited<
+  ReturnType<typeof getUserOrders>
+>[number]

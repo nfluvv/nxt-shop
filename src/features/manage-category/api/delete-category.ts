@@ -4,11 +4,13 @@ import { prisma } from "@/shared/server/db/prisma"
 import { Prisma } from "@prisma/client"
 import { z } from "zod"
 import { fail, ok } from "@/shared/server/lib/action-result"
-import { idSchema  } from "../model/schema"
+import { idSchema } from "../model/schema"
 import { requireAdmin } from "@/entities/user/api/require-admin"
 import { CategoryActionResult } from "../model/types"
 
-export async function deleteCategory(input: unknown): Promise<CategoryActionResult> {
+export async function deleteCategory(
+  input: unknown
+): Promise<CategoryActionResult> {
   if (!(await requireAdmin())) return fail("forbidden")
 
   const { id } = z.object({ id: idSchema }).parse(input)
@@ -24,7 +26,10 @@ export async function deleteCategory(input: unknown): Promise<CategoryActionResu
   try {
     await prisma.category.delete({ where: { id } })
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2003") {
+    if (
+      e instanceof Prisma.PrismaClientKnownRequestError &&
+      e.code === "P2003"
+    ) {
       return fail("has_products")
     }
     throw e

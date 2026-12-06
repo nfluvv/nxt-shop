@@ -21,16 +21,27 @@ export function OrderCard({ order }: { order: UserOrderListItem }) {
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="font-semibold">#{order.number}</p>
-            <p className="text-xs text-muted-foreground">{formatDateTime(order.createdAt)}</p>
+            <p className="text-xs text-muted-foreground">
+              {formatDateTime(order.createdAt)}
+            </p>
           </div>
           <OrderStatusBadge status={order.status} />
         </div>
 
         <div className="flex items-center gap-2">
           {order.items.map((item) => (
-            <div key={item.id} className="relative h-14 w-11 overflow-hidden rounded-lg bg-muted">
+            <div
+              key={item.id}
+              className="relative h-14 w-11 overflow-hidden rounded-lg bg-muted"
+            >
               {item.imageUrl && (
-                <Image src={item.imageUrl} alt="" fill sizes="44px" className="object-cover" />
+                <Image
+                  src={item.imageUrl}
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-cover"
+                />
               )}
             </div>
           ))}
@@ -41,9 +52,13 @@ export function OrderCard({ order }: { order: UserOrderListItem }) {
           )}
 
           <div className="ml-auto text-right">
-            <p className="font-semibold">{formatPrice(order.total, order.currency)}</p>
+            <p className="font-semibold">
+              {formatPrice(order.total, order.currency)}
+            </p>
             <p className="text-xs text-muted-foreground">
-              {order.paidAt ? t("paid") : t("itemsCount", { count: order._count.items })}
+              {order.paidAt
+                ? t("paid")
+                : t("itemsCount", { count: order._count.items })}
             </p>
           </div>
         </div>
