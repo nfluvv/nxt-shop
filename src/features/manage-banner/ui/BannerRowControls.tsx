@@ -5,17 +5,13 @@ import { useRouter } from "next/navigation"
 import toast from "react-hot-toast"
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
-
 import { Button, ConfirmDialog } from "@/shared/client/ui"
 import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
-
-import {
-  deleteBanner,
-  moveBanner,
-  setBannerActive,
-  type BannerActionResult,
-} from "../api/actions"
+import { deleteBanner } from '../api/delete-banner'
+import { moveBanner } from '../api/move-banner'
+import { setBannerActive } from "../api/set-banner-active"
+import type { BannerActionResult } from '../model/types'
 
 interface Props {
   id: string

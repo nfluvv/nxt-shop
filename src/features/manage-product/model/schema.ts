@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { inputToMinor } from "../lib/money"
+import { inputToMinor } from "../../../shared/client/lib/money"
 
 const money = z.string().trim().regex(/^\d{1,7}([.,]\d{1,2})?$/)
 const signedMoney = z.string().trim().regex(/^-?\d{1,7}([.,]\d{1,2})?$/)

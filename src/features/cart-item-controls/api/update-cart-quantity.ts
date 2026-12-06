@@ -1,22 +1,11 @@
 "use server"
 
-import { z } from "zod"
 import { revalidatePath } from "next/cache"
 import { prisma } from "@/shared/server/db/prisma"
 import { getCurrentUser } from "@/entities/user/server"
-
-const updateSchema = z.object({
-  cartItemId: z.string().min(1),
-  quantity: z.number().int().min(1).max(20),
-})
-
-const removeSchema = z.object({
-  cartItemId: z.string().min(1),
-})
-
-export type CartActionResult =
-  { ok: true } | { ok: false; error: "unauthorized" | "not_found" }
-
+import { CartActionResult } from "../model/types"
+import { updateSchema } from "../model/schema"
+  
 export async function updateCartQuantity(
   input: unknown
 ): Promise<CartActionResult> {
@@ -40,22 +29,6 @@ export async function updateCartQuantity(
       data: { quantity: next },
     })
   }
-
-  revalidatePath("/cart")
-  return { ok: true }
-}
-
-export async function removeFromCart(
-  input: unknown
-): Promise<CartActionResult> {
-  const user = await getCurrentUser()
-  if (!user) return { ok: false, error: "unauthorized" }
-
-  const { cartItemId } = removeSchema.parse(input)
-
-  await prisma.cartItem.deleteMany({
-    where: { id: cartItemId, userId: user.id },
-  })
 
   revalidatePath("/cart")
   return { ok: true }

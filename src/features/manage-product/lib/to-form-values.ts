@@ -1,5 +1,5 @@
 import type { ProductFormValues } from "../model/schema"
-import { minorToInput } from "./money"
+import { minorToInput } from "../../../shared/client/lib/money"
 
 interface ProductForEdit {
   title: string

@@ -19,7 +19,7 @@ import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
 import type { AdminBanner } from "@/entities/banner"
 
-import { saveBanner } from "../api/actions"
+import { saveBanner } from "../api/save-banner"
 import { bannerFormSchema } from "../model/schema"
 
 interface Props {

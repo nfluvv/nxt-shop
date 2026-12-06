@@ -12,3 +12,6 @@ export const bannerFormSchema = z.object({
   link,
   isActive: z.boolean(),
 })
+
+export const idSchema = z.string().min(1)
+export const saveSchema = bannerFormSchema.extend({ id: idSchema.optional() })

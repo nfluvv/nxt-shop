@@ -20,7 +20,8 @@ import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
 import { ADMIN_PRODUCTS_KEY } from "@/entities/product"
 
-import { createProduct, updateProduct } from "../api/actions"
+import { createProduct } from "../api/create-product"
+import { updateProduct } from "../api/update-product"
 import { EMPTY_PRODUCT_FORM, EMPTY_VARIANT } from "../model/defaults"
 import { productFormSchema, type ProductFormValues } from "../model/schema"
 

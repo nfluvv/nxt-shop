@@ -1,15 +1,19 @@
 "use client"
 
+import toast from "react-hot-toast"
+
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import toast from "react-hot-toast"
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 import { Button, ConfirmDialog } from "@/shared/client/ui"
 import { haptic } from "@/shared/client/lib/haptic"
 
-import { deleteCategory, moveCategory, type CategoryActionResult } from "../api/actions"
+import { deleteCategory } from "../api/delete-category"
+import { moveCategory } from "../api/move-category"
+
+import type { CategoryActionResult } from "../model/types"
 
 interface Props {
   id: string

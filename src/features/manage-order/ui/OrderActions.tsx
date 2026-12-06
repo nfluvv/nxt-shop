@@ -15,7 +15,9 @@ import {
 } from "@/shared/client/ui"
 import { haptic } from "@/shared/client/lib/haptic"
 import { CANCELLABLE, NEXT_STATUS } from "@/entities/order"
-import { changeOrderStatus, markOrderPaid, type OrderActionResult } from "../api/actions"
+import type { OrderActionResult } from '../model/types'
+import { changeOrderStatus } from "../api/change-order-status"
+import { markOrderPaid } from "../api/mark-order-paid"
 
 interface Props {
   orderId: string

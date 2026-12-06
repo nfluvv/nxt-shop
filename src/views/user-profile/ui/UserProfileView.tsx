@@ -11,6 +11,9 @@ import { getCurrentUser } from "@/entities/user/server"
 import { getActiveOrdersSummary } from "@/entities/order/server"
 import { countSavedProducts } from "@/entities/product/server"
 
+import { MessageCircle } from "lucide-react"
+import { ContactSupport } from "@/features/contact-support"
+
 export async function UserProfileView() {
   const user = await getCurrentUser()
   const t = await getTranslations("profile")
@@ -57,6 +60,12 @@ export async function UserProfileView() {
               label={t("saved")}
               value={savedCount > 0 ? savedCount : undefined}
               href="/saved"
+            />
+
+            <ContactSupport
+              variant="row"
+              label={t("support")}
+              icon={<MessageCircle className="size-5" />}
             />
           </SettingsGroup>
 

@@ -1,8 +1,8 @@
 "use client"
 
+import toast from "react-hot-toast"
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
-import toast from "react-hot-toast"
 import { useTranslations } from "next-intl"
 
 import {
@@ -19,7 +19,7 @@ import { cn } from "@/shared/client/lib/utils"
 import { haptic } from "@/shared/client/lib/haptic"
 import type { AdminCategory } from "@/entities/category"
 
-import { saveCategory } from "../api/actions"
+import { saveCategory } from "../api/save-category"
 import { categoryFormSchema } from "../model/schema"
 
 interface Props {
