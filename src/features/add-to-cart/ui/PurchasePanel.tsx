@@ -187,7 +187,7 @@ export function PurchasePanel({ price, oldPrice, currency, variants }: Props) {
             : t("inStock")}
       </p>
 
-      <div className="sticky bottom-0 -mx-4 bg-background/95 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
+      <div className="-mx-4 bg-background/95 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] backdrop-blur">
         <Button
           type="submit"
           disabled={outOfStock || addMutation.isPending}
