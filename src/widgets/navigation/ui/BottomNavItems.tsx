@@ -34,7 +34,7 @@ export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
   const count = visible.length
 
   return (
-    <ul className="relative mx-auto grid h-14 max-w-md auto-cols-fr grid-flow-col">
+    <ul className="relative mx-auto grid h-16 max-w-md auto-cols-fr grid-flow-col overflow-x-hidden px-0">
       <li
         aria-hidden
         className={cn(
