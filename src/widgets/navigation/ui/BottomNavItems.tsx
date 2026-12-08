@@ -62,7 +62,7 @@ export function BottomNavItems({ isAuthed }: { isAuthed: boolean }) {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group relative flex h-full touch-manipulation items-center justify-center select-none [-webkit-tap-highlight-color:transparent]",
-                "transition-colors duration-200",
+                "transition-colors duration-100",
                 active ? "text-primary" : "text-muted-foreground"
               )}
             >
